@@ -18,7 +18,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       result.fold(
         (error) => emit(LoginFailure(error)), // UI tampilkan error
         (data) async {
-          await sessionManager.saveSession(data.accessToken);
+          await sessionManager.saveSession(data.token);
           emit(LoginSuccess(data)); // UI pindah halaman
         },
       );
